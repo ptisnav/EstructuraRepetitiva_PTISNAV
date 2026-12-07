@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Ejercicios de estructuras repetitivas en Python con enunciados, explicaciones y soluciones.">
+  <title>Ejercicios de Estructura Repetitiva</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f7f9fd;
+      --text: #17243b;
+      --muted: #64748b;
+      --line: #e4eaf3;
+      --accent: #315ee8;
+      --accent-2: #6b55db;
+      --accent-soft: #edf2ff;
+      --code-bg: #111827;
+      --code-text: #e5edf8;
+      --success-bg: #eaf8f1;
+      --success-text: #18764d;
+      --shadow: 0 16px 42px rgba(29, 48, 86, .07);
+      --radius: 22px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0c1220;
+      --surface: #151f31;
+      --surface-2: #1b2940;
+      --text: #edf3ff;
+      --muted: #a0aec4;
+      --line: #2a3952;
+      --accent: #91aaff;
+      --accent-2: #b4a2ff;
+      --accent-soft: #243454;
+      --code-bg: #080d17;
+      --code-text: #e6edf9;
+      --success-bg: #153528;
+      --success-text: #86dfb5;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.62; transition: background .25s ease, color .25s ease;
+    }
+    button, input { font: inherit; }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { padding: 18px 0; }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:.83rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; color:white; background:linear-gradient(135deg,#315ee8,#7759db); font-weight:900; letter-spacing:0; }
+    .theme-toggle { border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:999px; padding:10px 15px; cursor:pointer; font-weight:700; font-size:.88rem; box-shadow:0 5px 16px rgba(20,40,80,.05); transition:transform .18s ease, background .2s ease; }
+    .theme-toggle:hover { transform:translateY(-1px); }
+    .hero { position:relative; overflow:hidden; padding: clamp(30px, 6vw, 64px); border-radius:30px; color:#fff; background:linear-gradient(115deg,#183c94 0%,#315ee8 48%,#7458d8 100%); box-shadow:0 24px 56px rgba(49,94,232,.23); }
+    .hero:before,.hero:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.16); border-radius:50%; pointer-events:none; }
+    .hero:before { width:360px;height:360px;right:-110px;top:-210px; }
+    .hero:after { width:260px;height:260px;right:35px;bottom:-205px; }
+    .hero-content { position:relative; z-index:1; max-width:790px; }
+    .hero-kicker { font-size:.76rem; font-weight:800; letter-spacing:.16em; opacity:.78; text-transform:uppercase; margin-bottom:13px; }
+    h1 { font-size:clamp(2rem,5vw,3.55rem); line-height:1.07; letter-spacing:-.045em; margin:0 0 16px; font-weight:850; }
+    .subtitle { margin:0; font-size:clamp(1rem,2vw,1.15rem); color:rgba(255,255,255,.88); font-weight:550; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:27px; }
+    .hero-chip { padding:7px 12px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.12); border-radius:999px; font-size:.82rem; font-weight:650; backdrop-filter:blur(8px); }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:29px 0 16px; }
+    .section-label { color:var(--muted); font-size:.76rem; text-transform:uppercase; font-weight:850; letter-spacing:.12em; }
+    .search-wrap { position:relative; width:min(340px,100%); }
+    .search-wrap:before { content:"⌕"; position:absolute; left:14px; top:7px; color:var(--muted); font-size:1.35rem; }
+    .search { width:100%; padding:11px 14px 11px 39px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:13px; outline:none; }
+    .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .index-panel { padding:18px; border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow); }
+    .index-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .index-heading strong { font-size:.94rem; }
+    .index-heading span { color:var(--muted); font-size:.8rem; }
+    .index-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; }
+    .index-link { text-decoration:none; }
+    .index-link span { display:grid; place-items:center; min-height:38px; border-radius:11px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:.82rem; font-weight:800; transition:all .16s ease; }
+    .index-link:hover span { color:white; border-color:var(--accent); background:var(--accent); transform:translateY(-2px); }
+    .exercise-list { display:grid; gap:22px; margin:24px 0 54px; }
+    .exercise-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(19px,3.3vw,30px); box-shadow:var(--shadow); scroll-margin-top:18px; min-width:0; }
+    .card-top { display:flex; align-items:flex-start; gap:17px; margin-bottom:24px; }
+    .exercise-number { flex:0 0 52px; width:52px; height:52px; display:grid; place-items:center; border-radius:16px; color:white; font-size:1.03rem; font-weight:850; background:linear-gradient(145deg,#315ee8,#7659dc); box-shadow:0 8px 18px rgba(49,94,232,.2); }
+    .card-heading { flex:1; min-width:0; }
+    .eyebrow { color:var(--accent); font-size:.7rem; font-weight:850; letter-spacing:.14em; margin-bottom:3px; }
+    h2 { margin:0; font-size:clamp(1.2rem,2.4vw,1.55rem); line-height:1.25; letter-spacing:-.025em; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .tag { color:var(--accent); background:var(--accent-soft); padding:3px 9px; border-radius:999px; font-size:.7rem; font-weight:750; }
+    .back-top { text-decoration:none; color:var(--muted); border:1px solid var(--line); border-radius:10px; width:34px; height:34px; display:grid; place-items:center; font-size:1.1rem; flex:0 0 auto; }
+    .back-top:hover { color:var(--accent); border-color:var(--accent); }
+    .content-grid { display:grid; grid-template-columns: .9fr 1.1fr; gap:13px; margin-bottom:17px; }
+    .content-block { border:1px solid var(--line); border-radius:15px; padding:17px 18px; min-width:0; }
+    .prompt-block { background:var(--surface-2); }
+    .explanation-block { background:var(--surface); }
+    .content-block h3 { margin:0 0 9px; display:flex; align-items:center; gap:9px; font-size:.88rem; }
+    .block-icon { width:24px; height:24px; border-radius:8px; display:grid; place-items:center; color:var(--accent); background:var(--accent-soft); font-size:.65rem; font-weight:900; }
+    .content-block p { margin:0; color:var(--muted); font-size:.91rem; }
+    .content-block code { font-size:.88em; color:var(--accent); background:var(--accent-soft); border-radius:5px; padding:1px 4px; }
+    .code-section { overflow:hidden; border-radius:15px; border:1px solid #27344a; background:var(--code-bg); }
+    .code-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 14px; border-bottom:1px solid rgba(255,255,255,.1); color:#c5d0e2; }
+    .code-header > div { display:flex; align-items:center; gap:9px; min-width:0; }
+    .code-dot { width:8px; height:8px; border-radius:50%; background:#63d6a5; box-shadow:0 0 0 4px rgba(99,214,165,.13); }
+    .code-language { font-size:.78rem; font-weight:800; }
+    .code-caption { color:#8d9bb1; font-size:.76rem; }
+    .copy-button { flex:0 0 auto; padding:7px 11px; border:1px solid rgba(255,255,255,.16); border-radius:9px; background:rgba(255,255,255,.07); color:#e7edf7; cursor:pointer; font-size:.75rem; font-weight:750; }
+    .copy-button:hover { background:rgba(255,255,255,.15); }
+    pre { margin:0; padding:19px 20px 21px; overflow-x:auto; tab-size:4; }
+    pre code { color:var(--code-text); font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace; font-size:.82rem; line-height:1.72; white-space:pre; }
+    .test-block { display:flex; gap:11px; align-items:flex-start; margin-top:15px; padding:13px 15px; border-radius:13px; background:var(--success-bg); color:var(--success-text); }
+    .test-icon { flex:0 0 22px; height:22px; display:grid; place-items:center; border-radius:50%; background:rgba(35,150,95,.13); font-weight:900; font-size:.8rem; }
+    .test-block strong { display:block; font-size:.81rem; margin-bottom:2px; }
+    .test-block p { color:var(--text); opacity:.82; margin:0; font-size:.85rem; }
+    .empty-state { display:none; text-align:center; color:var(--muted); padding:34px 15px; background:var(--surface); border:1px dashed var(--line); border-radius:16px; }
+    .footer { padding:0 0 35px; color:var(--muted); text-align:center; font-size:.82rem; }
+    .footer strong { color:var(--text); }
+    @media (max-width:760px) {
+      .shell { width:min(100% - 26px, 1120px); }
+      .hero { border-radius:22px; }
+      .index-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+      .content-grid { grid-template-columns:1fr; }
+      .toolbar { align-items:flex-start; flex-direction:column; }
+      .search-wrap { width:100%; }
+      .code-caption { display:none; }
+    }
+    @media (max-width:420px) {
+      .topbar-inner { align-items:flex-start; }
+      .brand { font-size:.68rem; }
+      .theme-toggle { padding:9px 11px; font-size:.78rem; }
+      .card-top { gap:11px; }
+      .exercise-number { flex-basis:43px; width:43px; height:43px; border-radius:13px; }
+      .back-top { display:none; }
+      .copy-button span { display:none; }
+      pre { padding:15px; }
+      pre code { font-size:.76rem; }
+    }
+    @media print {
+      :root { --bg:#fff; --surface:#fff; --surface-2:#f7f7f7; --text:#111; --muted:#444; --line:#ddd; --code-bg:#111827; }
+      .topbar,.toolbar,.index-panel,.back-top,.copy-button { display:none !important; }
+      body { background:#fff; }
+      .shell { width:100%; }
+      .hero { box-shadow:none; border-radius:0; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .exercise-card { box-shadow:none; break-inside:avoid; margin-bottom:12px; }
+      .exercise-list { gap:12px; }
+      pre { white-space:pre-wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="inicio">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">{ }</span><span>Cuaderno de programación · Python</span></div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">☾ <span>Modo oscuro</span></button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <div class="hero-kicker">Programación · estructuras repetitivas</div>
+        <h1 id="page-title">Ejercicios de Estructura Repetitiva</h1>
+        <p class="subtitle">Pablo Tíscar Navarrete <span aria-hidden="true">·</span> Programación - 2º BACH</p>
+        <div class="hero-meta">
+          <span class="hero-chip">20 ejercicios</span>
+          <span class="hero-chip">Python</span>
+          <span class="hero-chip">Enunciados + explicaciones + soluciones</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div><div class="section-label">Contenido</div><strong>Selecciona un ejercicio o busca por tema</strong></div>
+      <label class="search-wrap"><input id="searchInput" class="search" type="search" placeholder="Buscar ejercicio, bucle, concepto…" aria-label="Buscar ejercicios"></label>
+    </div>
+
+    <nav class="index-panel" aria-label="Índice de ejercicios">
+      <div class="index-heading"><strong>Índice rápido</strong><span>20 ejercicios · pulsa un número para ir a su solución</span></div>
+      <div class="index-grid">
+        <a class="index-link" href="#ejercicio-1" aria-label="Ir al ejercicio 1"><span>01</span></a>
+        <a class="index-link" href="#ejercicio-2" aria-label="Ir al ejercicio 2"><span>02</span></a>
+        <a class="index-link" href="#ejercicio-3" aria-label="Ir al ejercicio 3"><span>03</span></a>
+        <a class="index-link" href="#ejercicio-4" aria-label="Ir al ejercicio 4"><span>04</span></a>
+        <a class="index-link" href="#ejercicio-5" aria-label="Ir al ejercicio 5"><span>05</span></a>
+        <a class="index-link" href="#ejercicio-6" aria-label="Ir al ejercicio 6"><span>06</span></a>
+        <a class="index-link" href="#ejercicio-7" aria-label="Ir al ejercicio 7"><span>07</span></a>
+        <a class="index-link" href="#ejercicio-8" aria-label="Ir al ejercicio 8"><span>08</span></a>
+        <a class="index-link" href="#ejercicio-9" aria-label="Ir al ejercicio 9"><span>09</span></a>
+        <a class="index-link" href="#ejercicio-10" aria-label="Ir al ejercicio 10"><span>10</span></a>
+        <a class="index-link" href="#ejercicio-11" aria-label="Ir al ejercicio 11"><span>11</span></a>
+        <a class="index-link" href="#ejercicio-12" aria-label="Ir al ejercicio 12"><span>12</span></a>
+        <a class="index-link" href="#ejercicio-13" aria-label="Ir al ejercicio 13"><span>13</span></a>
+        <a class="index-link" href="#ejercicio-14" aria-label="Ir al ejercicio 14"><span>14</span></a>
+        <a class="index-link" href="#ejercicio-15" aria-label="Ir al ejercicio 15"><span>15</span></a>
+        <a class="index-link" href="#ejercicio-16" aria-label="Ir al ejercicio 16"><span>16</span></a>
+        <a class="index-link" href="#ejercicio-17" aria-label="Ir al ejercicio 17"><span>17</span></a>
+        <a class="index-link" href="#ejercicio-18" aria-label="Ir al ejercicio 18"><span>18</span></a>
+        <a class="index-link" href="#ejercicio-19" aria-label="Ir al ejercicio 19"><span>19</span></a>
+        <a class="index-link" href="#ejercicio-20" aria-label="Ir al ejercicio 20"><span>20</span></a>
+      </div>
+    </nav>
+
+    <main class="exercise-list" id="exerciseList">
+      <article class="exercise-card" id="ejercicio-1" data-search="calcular el factorial de un número crea una aplicación que pida un número y calcule su factorial. el factorial de un número es el producto de todos los enteros entre 1 y el propio número. por ejemplo, 5! = 1 × 2 × 3 × 4 × 5 = 120. for while acumulador">
+  <div class="card-top">
+    <div class="exercise-number">01</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 01</div><h2>Calcular el factorial de un número</h2><div class="tags"><span class="tag">for</span><span class="tag">while</span><span class="tag">acumulador</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Crea una aplicación que pida un número y calcule su factorial. El factorial de un número es el producto de todos los enteros entre 1 y el propio número. Por ejemplo, 5! = 1 × 2 × 3 × 4 × 5 = 120.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>El factorial se obtiene multiplicando todos los enteros desde 1 hasta el número introducido. Se pide un entero y se comprueba que no sea negativo. La variable <code>factorial</code> se inicializa a 1 porque es un acumulador de productos. El bucle <code>for</code> recorre los valores desde 1 hasta el número, incluido; por eso se utiliza <code>numero + 1</code> en <code>range()</code>. Para el 0, el bucle no se ejecuta y el resultado se mantiene en 1.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-1">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-1-code"># Ejercicio 1: Calcular el factorial de un número
+
+numero = int(input(&quot;Introduce un número entero: &quot;))
+
+while numero &lt; 0:
+    print(&quot;Error: el número no puede ser negativo.&quot;)
+    numero = int(input(&quot;Introduce un número entero: &quot;))
+
+factorial = 1
+
+for i in range(1, numero + 1):
+    factorial = factorial * i
+
+print(&quot;El factorial de&quot;, numero, &quot;es:&quot;, factorial)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con 5, el resultado es 120. Con 0, el resultado es 1.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-2" data-search="juego de adivinar un número crea una aplicación que genere un número aleatorio del 1 al 100. a continuación, va pidiendo números y va indicando si el número que hay que adivinar es mayor o menor que el introducido. hay 10 intentos. el programa termina cuando se acierta (indicando en cuántos intentos) o cuando se agotan los intentos, mostrando entonces el número generado. while random contador bandera">
+  <div class="card-top">
+    <div class="exercise-number">02</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 02</div><h2>Juego de adivinar un número</h2><div class="tags"><span class="tag">while</span><span class="tag">random</span><span class="tag">contador</span><span class="tag">bandera</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Crea una aplicación que genere un número aleatorio del 1 al 100. A continuación, va pidiendo números y va indicando si el número que hay que adivinar es mayor o menor que el introducido. Hay 10 intentos. El programa termina cuando se acierta (indicando en cuántos intentos) o cuando se agotan los intentos, mostrando entonces el número generado.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se importa el módulo <code>random</code> y se genera el número secreto con <code>randint(1, 100)</code>. Como no sabemos cuántos intentos necesitará el jugador, se utiliza <code>while</code>. El contador <code>intentos</code> comienza en cero y aumenta en cada respuesta. La variable indicadora <code>acertado</code> permite recordar si se ha encontrado el número. El bucle termina al acertar o al llegar a 10 intentos.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-2">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-2-code"># Ejercicio 2: Juego de adivinar un número
+
+import random
+
+numero_secreto = random.randint(1, 100)
+
+intentos = 0
+acertado = False
+
+while intentos &lt; 10 and acertado == False:
+
+    numero = int(input(&quot;Introduce un número del 1 al 100: &quot;))
+
+    intentos = intentos + 1
+
+    if numero == numero_secreto:
+        acertado = True
+        print(&quot;¡Enhorabuena! Has acertado el número.&quot;)
+        print(&quot;Lo has conseguido en&quot;, intentos, &quot;intentos.&quot;)
+
+    elif numero &lt; numero_secreto:
+        print(&quot;El número que buscas es mayor.&quot;)
+
+    else:
+        print(&quot;El número que buscas es menor.&quot;)
+
+    if acertado == False:
+        print(&quot;Te quedan&quot;, 10 - intentos, &quot;intentos.&quot;)
+
+if acertado == False:
+    print(&quot;Has agotado todos los intentos.&quot;)
+    print(&quot;El número era:&quot;, numero_secreto)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>El programa permite como máximo 10 intentos. Si se acierta, muestra el número de intentos utilizados; si no, revela el número secreto.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-3" data-search="suma y media de varios números pide números hasta que se introduzca un cero. al terminar, debe imprimir la suma y la media de todos los números introducidos. while centinela contador acumulador">
+  <div class="card-top">
+    <div class="exercise-number">03</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 03</div><h2>Suma y media de varios números</h2><div class="tags"><span class="tag">while</span><span class="tag">centinela</span><span class="tag">contador</span><span class="tag">acumulador</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Pide números hasta que se introduzca un cero. Al terminar, debe imprimir la suma y la media de todos los números introducidos.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>El cero es un valor centinela: indica el final y no se suma ni se cuenta. Se inicializan antes del bucle el acumulador <code>suma</code> y el contador <code>cantidad</code>. Se pide un primer número antes de entrar en <code>while</code> y se vuelve a pedir otro al final de cada vuelta. Antes de calcular la media se comprueba que la cantidad sea mayor que cero para evitar una división entre cero.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-3">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-3-code"># Ejercicio 3: Suma y media de números
+
+suma = 0
+cantidad = 0
+
+numero = float(input(&quot;Introduce un número (0 para terminar): &quot;))
+
+while numero != 0:
+
+    suma = suma + numero
+    cantidad = cantidad + 1
+
+    numero = float(input(&quot;Introduce otro número (0 para terminar): &quot;))
+
+print(&quot;La suma de los números es:&quot;, suma)
+
+if cantidad &gt; 0:
+    media = suma / cantidad
+    print(&quot;La media de los números es:&quot;, media)
+else:
+    print(&quot;No se han introducido números para calcular la media.&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con 5, 10, 15 y después 0, la suma es 30 y la media es 10. Si el primer dato es 0, no se divide entre cero.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-4" data-search="contar números positivos, negativos y ceros pide por teclado la cantidad de números que se van a introducir. el programa debe informar de cuántos números introducidos son mayores que 0, menores que 0 e iguales a 0. for contador if">
+  <div class="card-top">
+    <div class="exercise-number">04</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 04</div><h2>Contar números positivos, negativos y ceros</h2><div class="tags"><span class="tag">for</span><span class="tag">contador</span><span class="tag">if</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Pide por teclado la cantidad de números que se van a introducir. El programa debe informar de cuántos números introducidos son mayores que 0, menores que 0 e iguales a 0.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Como conocemos de antemano cuántos números hay que pedir, se utiliza <code>for</code> con <code>range(cantidad)</code>. Se crean tres contadores, todos inicializados a cero antes del bucle: uno para positivos, otro para negativos y otro para ceros. Cada número se clasifica mediante <code>if</code>, <code>elif</code> y <code>else</code>.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-4">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-4-code"># Ejercicio 4: Contar números positivos, negativos y ceros
+
+cantidad = int(input(&quot;¿Cuántos números quieres introducir? &quot;))
+
+while cantidad &lt; 0:
+    print(&quot;La cantidad no puede ser negativa.&quot;)
+    cantidad = int(input(&quot;¿Cuántos números quieres introducir? &quot;))
+
+positivos = 0
+negativos = 0
+ceros = 0
+
+for i in range(cantidad):
+
+    numero = float(input(&quot;Introduce un número: &quot;))
+
+    if numero &gt; 0:
+        positivos = positivos + 1
+
+    elif numero &lt; 0:
+        negativos = negativos + 1
+
+    else:
+        ceros = ceros + 1
+
+print(&quot;Números positivos:&quot;, positivos)
+print(&quot;Números negativos:&quot;, negativos)
+print(&quot;Números iguales a cero:&quot;, ceros)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con 4, -2, 0, 8 y -5, el resultado es: 2 positivos, 2 negativos y 1 cero. Si la cantidad es 0, el bucle no se ejecuta.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-5" data-search="identificar si un carácter es vocal pide caracteres e imprime ‘vocal’ si son vocales y ‘no vocal’ en caso contrario. el programa termina cuando se introduce un espacio. while centinela caracteres">
+  <div class="card-top">
+    <div class="exercise-number">05</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 05</div><h2>Identificar si un carácter es vocal</h2><div class="tags"><span class="tag">while</span><span class="tag">centinela</span><span class="tag">caracteres</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Pide caracteres e imprime ‘VOCAL’ si son vocales y ‘NO VOCAL’ en caso contrario. El programa termina cuando se introduce un espacio.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se utiliza <code>while</code> porque no se conoce de antemano el número de caracteres. El espacio actúa como valor centinela y no se procesa. La expresión <code>caracter.lower()</code> convierte el carácter a minúscula para reconocer tanto vocales mayúsculas como minúsculas. Con <code>in</code> se comprueba si pertenece a la cadena de vocales.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-5">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-5-code"># Ejercicio 5: Identificar vocales
+
+caracter = input(&quot;Introduce un carácter (espacio para terminar): &quot;)
+
+while caracter != &quot; &quot;:
+
+    if caracter.lower() in &quot;aeiouáéíóúü&quot;:
+        print(&quot;VOCAL&quot;)
+
+    else:
+        print(&quot;NO VOCAL&quot;)
+
+    caracter = input(&quot;Introduce otro carácter (espacio para terminar): &quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con a, B, e, 7 y un espacio al final, muestra VOCAL, NO VOCAL, VOCAL y NO VOCAL; después termina.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-6" data-search="mostrar los números pares entre dos números escribe un programa que imprima todos los números pares entre dos números que se pidan al usuario. for range módulo">
+  <div class="card-top">
+    <div class="exercise-number">06</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 06</div><h2>Mostrar los números pares entre dos números</h2><div class="tags"><span class="tag">for</span><span class="tag">range</span><span class="tag">módulo</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Escribe un programa que imprima todos los números pares entre dos números que se pidan al usuario.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se leen los dos extremos. Si el primero es mayor que el segundo, se intercambian para recorrerlos en orden ascendente. Si el límite inferior es impar, se aumenta en una unidad para empezar por el primer par. Después se usa <code>range(inicio, fin, 2)</code>, avanzando de dos en dos. Esta solución incluye los extremos cuando son pares.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-6">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-6-code"># Ejercicio 6: Mostrar los números pares entre dos números
+
+numero1 = int(input(&quot;Introduce el primer número: &quot;))
+numero2 = int(input(&quot;Introduce el segundo número: &quot;))
+
+if numero1 &gt; numero2:
+    auxiliar = numero1
+    numero1 = numero2
+    numero2 = auxiliar
+
+if numero1 % 2 != 0:
+    numero1 = numero1 + 1
+
+for numero in range(numero1, numero2 + 1, 2):
+    print(numero)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con los límites 3 y 12, muestra 4, 6, 8, 10 y 12. Se ha considerado que los extremos pueden incluirse.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-7" data-search="tabla de multiplicar de un número realiza un algoritmo que muestre la tabla de multiplicar de un número introducido por teclado. for range">
+  <div class="card-top">
+    <div class="exercise-number">07</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 07</div><h2>Tabla de multiplicar de un número</h2><div class="tags"><span class="tag">for</span><span class="tag">range</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Realiza un algoritmo que muestre la tabla de multiplicar de un número introducido por teclado.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se pide un número y se utiliza un bucle <code>for</code> para recorrer los multiplicadores del 1 al 10. En cada vuelta se calcula el producto y se muestra la operación. Se escribe <code>range(1, 11)</code> porque el límite final de <code>range()</code> no se incluye.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-7">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-7-code"># Ejercicio 7: Tabla de multiplicar
+
+numero = int(input(&quot;Introduce un número: &quot;))
+
+for i in range(1, 11):
+
+    resultado = numero * i
+
+    print(numero, &quot;x&quot;, i, &quot;=&quot;, resultado)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con el número 7, muestra desde 7 x 1 = 7 hasta 7 x 10 = 70.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-8" data-search="números dentro y fuera de un intervalo pide el límite inferior y superior de un intervalo. si el límite inferior es mayor que el superior, hay que volver a pedirlos. a continuación, se introducen números hasta que se introduzca 0. al terminar, se informa de: la suma de los números que están dentro del intervalo (intervalo abierto), cuántos números están fuera del intervalo y si se ha introducido algún número igual a los límites del intervalo. while centinela acumulador contador bandera">
+  <div class="card-top">
+    <div class="exercise-number">08</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 08</div><h2>Números dentro y fuera de un intervalo</h2><div class="tags"><span class="tag">while</span><span class="tag">centinela</span><span class="tag">acumulador</span><span class="tag">contador</span><span class="tag">bandera</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Pide el límite inferior y superior de un intervalo. Si el límite inferior es mayor que el superior, hay que volver a pedirlos. A continuación, se introducen números hasta que se introduzca 0. Al terminar, se informa de: la suma de los números que están dentro del intervalo (intervalo abierto), cuántos números están fuera del intervalo y si se ha introducido algún número igual a los límites del intervalo.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Primero se validan los límites con un <code>while</code>. Después se inicializan el acumulador <code>suma</code>, el contador <code>fuera</code> y la bandera <code>hay_limite</code>. Otro <code>while</code> lee números hasta el centinela 0. Como el intervalo es abierto, solo se suman los números estrictamente mayores que el límite inferior y estrictamente menores que el superior. Los valores exteriores y los que coinciden con un límite se cuentan como fuera; estos últimos también activan la bandera.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-8">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-8-code"># Ejercicio 8: Números dentro y fuera de un intervalo
+
+limite_inferior = float(input(&quot;Introduce el límite inferior: &quot;))
+limite_superior = float(input(&quot;Introduce el límite superior: &quot;))
+
+while limite_inferior &gt; limite_superior:
+
+    print(&quot;El límite inferior no puede ser mayor que el superior.&quot;)
+
+    limite_inferior = float(input(&quot;Introduce el límite inferior: &quot;))
+    limite_superior = float(input(&quot;Introduce el límite superior: &quot;))
+
+suma = 0
+fuera = 0
+hay_limite = False
+
+numero = float(input(&quot;Introduce un número (0 para terminar): &quot;))
+
+while numero != 0:
+
+    if numero &gt; limite_inferior and numero &lt; limite_superior:
+
+        suma = suma + numero
+
+    else:
+
+        fuera = fuera + 1
+
+        if numero == limite_inferior or numero == limite_superior:
+            hay_limite = True
+
+    numero = float(input(&quot;Introduce otro número (0 para terminar): &quot;))
+
+print(&quot;La suma de los números dentro del intervalo es:&quot;, suma)
+print(&quot;Cantidad de números fuera del intervalo:&quot;, fuera)
+
+if hay_limite == True:
+    print(&quot;Se ha introducido algún número igual a los límites.&quot;)
+else:
+    print(&quot;No se ha introducido ningún número igual a los límites.&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con intervalo 2–10 y datos 3, 5, 10, 12 y 0, la suma interior es 8; hay 2 números fuera (10 y 12) y se indica que se ha introducido un límite.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-9" data-search="calcular una potencia sin utilizar el operador de potencia dados dos números, uno real (base) y un entero positivo (exponente), muestra por pantalla el resultado de la potencia. no se puede utilizar el operador de potencia. for range producto">
+  <div class="card-top">
+    <div class="exercise-number">09</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 09</div><h2>Calcular una potencia sin utilizar el operador de potencia</h2><div class="tags"><span class="tag">for</span><span class="tag">range</span><span class="tag">producto</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Dados dos números, uno real (base) y un entero positivo (exponente), muestra por pantalla el resultado de la potencia. No se puede utilizar el operador de potencia.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se inicializa <code>resultado</code> a 1 porque se utiliza como acumulador de productos. El bucle <code>for</code> se repite tantas veces como indique el exponente y, en cada vuelta, multiplica el resultado por la base. Así se calcula la potencia sin utilizar el operador de potencia. El enunciado especifica que el exponente debe ser positivo, por eso se vuelve a pedir si es menor o igual que cero.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-9">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-9-code"># Ejercicio 9: Calcular una potencia sin utilizar el operador de potencia
+
+base = float(input(&quot;Introduce la base: &quot;))
+exponente = int(input(&quot;Introduce un exponente positivo: &quot;))
+
+while exponente &lt;= 0:
+    print(&quot;El exponente debe ser un entero positivo.&quot;)
+    exponente = int(input(&quot;Introduce un exponente positivo: &quot;))
+
+resultado = 1
+
+for i in range(exponente):
+    resultado = resultado * base
+
+print(&quot;El resultado de la potencia es:&quot;, resultado)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con base 2 y exponente 4, el resultado es 16 (2 x 2 x 2 x 2).</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-10" data-search="mostrar las tablas de multiplicar del 1 al 5 muestra las tablas de multiplicar de los números 1, 2, 3, 4 y 5. for bucles anidados">
+  <div class="card-top">
+    <div class="exercise-number">10</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 10</div><h2>Mostrar las tablas de multiplicar del 1 al 5</h2><div class="tags"><span class="tag">for</span><span class="tag">bucles anidados</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Muestra las tablas de multiplicar de los números 1, 2, 3, 4 y 5.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se utilizan bucles anidados. El bucle exterior recorre las tablas del 1 al 5. Para cada tabla, el bucle interior recorre los multiplicadores del 1 al 10. Por eso el bucle interior completa diez vueltas antes de que el exterior pase a la tabla siguiente.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-10">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-10-code"># Ejercicio 10: Tablas de multiplicar del 1 al 5
+
+for tabla in range(1, 6):
+
+    print(&quot;Tabla del&quot;, tabla)
+
+    for i in range(1, 11):
+
+        resultado = tabla * i
+
+        print(tabla, &quot;x&quot;, i, &quot;=&quot;, resultado)
+
+    print()</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Muestra cinco tablas completas, de la del 1 a la del 5, con diez multiplicaciones en cada tabla.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-11" data-search="comprobar si un número es primo escribe un programa que diga si un número introducido por teclado es o no primo. un número primo solo es divisible entre él mismo y la unidad. es suficiente probar hasta la raíz cuadrada del número para ver si es divisible por algún otro número. while bandera módulo">
+  <div class="card-top">
+    <div class="exercise-number">11</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 11</div><h2>Comprobar si un número es primo</h2><div class="tags"><span class="tag">while</span><span class="tag">bandera</span><span class="tag">módulo</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Escribe un programa que diga si un número introducido por teclado es o no primo. Un número primo solo es divisible entre él mismo y la unidad. Es suficiente probar hasta la raíz cuadrada del número para ver si es divisible por algún otro número.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Los números menores que 2 no son primos. Para los demás se parte de la bandera <code>es_primo = True</code> y se prueban divisores desde 2. No es necesario llegar hasta el propio número: basta con comprobar mientras <code>divisor * divisor &lt;= numero</code>. Si el resto de la división es cero, se cambia la bandera a <code>False</code> y termina la búsqueda.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-11">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-11-code"># Ejercicio 11: Comprobar si un número es primo
+
+numero = int(input(&quot;Introduce un número entero: &quot;))
+
+es_primo = True
+
+if numero &lt; 2:
+    es_primo = False
+
+else:
+
+    divisor = 2
+
+    while divisor * divisor &lt;= numero and es_primo == True:
+
+        if numero % divisor == 0:
+            es_primo = False
+
+        else:
+            divisor = divisor + 1
+
+if es_primo == True:
+    print(&quot;El número&quot;, numero, &quot;es primo.&quot;)
+
+else:
+    print(&quot;El número&quot;, numero, &quot;no es primo.&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con 7, indica que es primo. Con 9, indica que no es primo porque es divisible entre 3. Con 1, indica que no es primo.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-12" data-search="calcular el ahorro de una persona durante un año determina cuánto ahorrará una persona durante un año si al final de cada mes deposita cantidades variables de dinero. también se quiere saber cuánto lleva ahorrado cada mes. for acumulador">
+  <div class="card-top">
+    <div class="exercise-number">12</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 12</div><h2>Calcular el ahorro de una persona durante un año</h2><div class="tags"><span class="tag">for</span><span class="tag">acumulador</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Determina cuánto ahorrará una persona durante un año si al final de cada mes deposita cantidades variables de dinero. También se quiere saber cuánto lleva ahorrado cada mes.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Un año tiene 12 meses, por lo que se utiliza <code>for</code> con <code>range(1, 13)</code>. El acumulador <code>total_ahorrado</code> se inicializa a cero antes del bucle. En cada vuelta se pide el depósito del mes, se suma al total y se muestra el ahorro acumulado hasta ese momento.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-12">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-12-code"># Ejercicio 12: Calcular el ahorro anual
+
+total_ahorrado = 0
+
+for mes in range(1, 13):
+
+    deposito = float(input(&quot;Introduce el dinero depositado en el mes &quot; + str(mes) + &quot;: &quot;))
+
+    total_ahorrado = total_ahorrado + deposito
+
+    print(&quot;Ahorro acumulado hasta el mes&quot;, mes, &quot;:&quot;, total_ahorrado, &quot;euros&quot;)
+
+print(&quot;El ahorro total durante el año es:&quot;, total_ahorrado, &quot;euros&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Si se depositan 100 euros cada mes, el acumulado aumenta de 100 en 100 y el total anual es 1.200 euros.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-13" data-search="calcular las horas y el sueldo semanal de un empleado una empresa tiene el registro de las horas que trabaja diariamente un empleado durante la semana (seis días) y requiere determinar el total de estas, así como el sueldo que recibirá por las horas trabajadas. for acumulador">
+  <div class="card-top">
+    <div class="exercise-number">13</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 13</div><h2>Calcular las horas y el sueldo semanal de un empleado</h2><div class="tags"><span class="tag">for</span><span class="tag">acumulador</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Una empresa tiene el registro de las horas que trabaja diariamente un empleado durante la semana (seis días) y requiere determinar el total de estas, así como el sueldo que recibirá por las horas trabajadas.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se utiliza un bucle <code>for</code> que recorre los seis días, desde 1 hasta 6. El acumulador <code>total_horas</code> comienza en cero y suma las horas de cada día. Como el enunciado no especifica la tarifa por hora, el programa también la pide por teclado. Al final se multiplica el total de horas por el precio de cada hora para calcular el sueldo.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-13">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-13-code"># Ejercicio 13: Calcular las horas y el sueldo semanal
+
+total_horas = 0
+
+precio_hora = float(input(&quot;Introduce el precio por hora trabajada: &quot;))
+
+for dia in range(1, 7):
+
+    horas = float(input(&quot;Introduce las horas trabajadas el día &quot; + str(dia) + &quot;: &quot;))
+
+    total_horas = total_horas + horas
+
+sueldo = total_horas * precio_hora
+
+print(&quot;El total de horas trabajadas es:&quot;, total_horas)
+print(&quot;El sueldo semanal del empleado es:&quot;, sueldo, &quot;euros&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con 8 horas cada uno de los seis días y 10 euros por hora, se trabajan 48 horas y el sueldo es 480 euros.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-14" data-search="calcular el kilómetro en el que se encontrarán dos coches una persona se encuentra en el kilómetro 70 de una carretera y otra en el kilómetro 150. los coches circulan en sentidos opuestos y tienen la misma velocidad. realiza un programa para determinar en qué kilómetro de la carretera se encontrarán. while actualización de variables">
+  <div class="card-top">
+    <div class="exercise-number">14</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 14</div><h2>Calcular el kilómetro en el que se encontrarán dos coches</h2><div class="tags"><span class="tag">while</span><span class="tag">actualización de variables</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Una persona se encuentra en el kilómetro 70 de una carretera y otra en el kilómetro 150. Los coches circulan en sentidos opuestos y tienen la misma velocidad. Realiza un programa para determinar en qué kilómetro de la carretera se encontrarán.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se representan las posiciones con las variables <code>km_coche1</code> y <code>km_coche2</code>, inicializadas a 70 y 150. Para simular que ambos avanzan a la misma velocidad, en cada vuelta el primero avanza un kilómetro y el segundo retrocede un kilómetro. El <code>while</code> termina cuando las posiciones coinciden. Con las posiciones del enunciado, se encuentran en el punto medio: el kilómetro 110.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-14">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-14-code"># Ejercicio 14: Punto de encuentro de dos coches
+
+km_coche1 = 70
+km_coche2 = 150
+
+while km_coche1 != km_coche2:
+
+    km_coche1 = km_coche1 + 1
+    km_coche2 = km_coche2 - 1
+
+print(&quot;Los dos coches se encontrarán en el kilómetro:&quot;, km_coche1)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>El resultado es el kilómetro 110, punto medio entre los kilómetros 70 y 150.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-15" data-search="calcular los pagos de un producto durante 20 meses una persona adquirió un producto para pagarlo en 20 meses. el primer mes pagó 10 €, el segundo 20 €, el tercero 40 € y así sucesivamente. determina cuánto debe pagar mensualmente y el total que pagó después de los 20 meses. for acumulador valor que cambia">
+  <div class="card-top">
+    <div class="exercise-number">15</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 15</div><h2>Calcular los pagos de un producto durante 20 meses</h2><div class="tags"><span class="tag">for</span><span class="tag">acumulador</span><span class="tag">valor que cambia</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Una persona adquirió un producto para pagarlo en 20 meses. El primer mes pagó 10 €, el segundo 20 €, el tercero 40 € y así sucesivamente. Determina cuánto debe pagar mensualmente y el total que pagó después de los 20 meses.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>La cantidad mensual se duplica cada mes. La variable <code>pago</code> comienza en 10 y el acumulador <code>total</code> en cero. El bucle recorre los 20 meses. En cada vuelta suma el pago al total, muestra el importe del mes y multiplica <code>pago</code> por 2 para preparar el siguiente mes.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-15">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-15-code"># Ejercicio 15: Pagos de un producto durante 20 meses
+
+pago = 10
+total = 0
+
+for mes in range(1, 21):
+
+    total = total + pago
+
+    print(&quot;Pago del mes&quot;, mes, &quot;:&quot;, pago, &quot;euros&quot;)
+
+    pago = pago * 2
+
+print(&quot;El total pagado después de los 20 meses es:&quot;, total, &quot;euros&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Los primeros pagos son 10, 20, 40 y 80 euros. Cada mes se duplica el importe anterior.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-16" data-search="calcular el sueldo de n trabajadores una empresa paga a sus empleados con base en las horas trabajadas en la semana. realiza un algoritmo para determinar el sueldo semanal de n trabajadores y, además, calcula cuánto pagó la empresa por los n empleados. for contador acumulador">
+  <div class="card-top">
+    <div class="exercise-number">16</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 16</div><h2>Calcular el sueldo de N trabajadores</h2><div class="tags"><span class="tag">for</span><span class="tag">contador</span><span class="tag">acumulador</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Una empresa paga a sus empleados con base en las horas trabajadas en la semana. Realiza un algoritmo para determinar el sueldo semanal de N trabajadores y, además, calcula cuánto pagó la empresa por los N empleados.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se pide el número de trabajadores y la tarifa por hora, ya que el enunciado no proporciona esta última. El bucle <code>for</code> recorre a todos los trabajadores. Para cada uno se piden las horas semanales y se calcula su sueldo. El acumulador <code>total_empresa</code>, inicializado antes del bucle, suma todos los sueldos individuales.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-16">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-16-code"># Ejercicio 16: Calcular el sueldo de N trabajadores
+
+cantidad_trabajadores = int(input(&quot;Introduce el número de trabajadores: &quot;))
+
+while cantidad_trabajadores &lt; 0:
+    print(&quot;El número de trabajadores no puede ser negativo.&quot;)
+    cantidad_trabajadores = int(input(&quot;Introduce el número de trabajadores: &quot;))
+
+precio_hora = float(input(&quot;Introduce el precio por hora trabajada: &quot;))
+
+total_empresa = 0
+
+for trabajador in range(1, cantidad_trabajadores + 1):
+
+    horas = float(input(&quot;Introduce las horas trabajadas por el trabajador &quot; + str(trabajador) + &quot;: &quot;))
+
+    sueldo = horas * precio_hora
+
+    print(&quot;El sueldo del trabajador&quot;, trabajador, &quot;es:&quot;, sueldo, &quot;euros&quot;)
+
+    total_empresa = total_empresa + sueldo
+
+print(&quot;La empresa ha pagado un total de:&quot;, total_empresa, &quot;euros&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con 3 trabajadores, 40 horas cada uno y 10 euros por hora, cada uno cobra 400 euros y la empresa paga 1.200 euros.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-17" data-search="calcular el sueldo de n trabajadores según los días trabajados una empresa paga a sus empleados con base en las horas trabajadas en la semana. se registran los días que trabajó cada empleado y las horas de cada día. realiza un algoritmo para determinar el sueldo semanal de n trabajadores y cuánto pagó la empresa por los n empleados. for bucles anidados acumulador">
+  <div class="card-top">
+    <div class="exercise-number">17</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 17</div><h2>Calcular el sueldo de N trabajadores según los días trabajados</h2><div class="tags"><span class="tag">for</span><span class="tag">bucles anidados</span><span class="tag">acumulador</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Una empresa paga a sus empleados con base en las horas trabajadas en la semana. Se registran los días que trabajó cada empleado y las horas de cada día. Realiza un algoritmo para determinar el sueldo semanal de N trabajadores y cuánto pagó la empresa por los N empleados.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se utilizan bucles anidados. El bucle exterior recorre los trabajadores y el interior recorre los días trabajados por cada uno. El acumulador <code>total_horas</code> se reinicia a cero dentro del bucle exterior, antes de pedir las horas de ese trabajador. Al terminar los días, se calcula su sueldo y se suma al acumulador general <code>total_empresa</code>. También se pide la tarifa por hora, que no aparece en el enunciado.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-17">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-17-code"># Ejercicio 17: Calcular el sueldo según los días trabajados
+
+cantidad_trabajadores = int(input(&quot;Introduce el número de trabajadores: &quot;))
+
+while cantidad_trabajadores &lt; 0:
+    print(&quot;El número de trabajadores no puede ser negativo.&quot;)
+    cantidad_trabajadores = int(input(&quot;Introduce el número de trabajadores: &quot;))
+
+precio_hora = float(input(&quot;Introduce el precio por hora trabajada: &quot;))
+
+total_empresa = 0
+
+for trabajador in range(1, cantidad_trabajadores + 1):
+
+    dias_trabajados = int(input(&quot;Introduce los días trabajados por el empleado &quot; + str(trabajador) + &quot;: &quot;))
+
+    while dias_trabajados &lt; 0:
+        print(&quot;Los días trabajados no pueden ser negativos.&quot;)
+        dias_trabajados = int(input(&quot;Introduce los días trabajados: &quot;))
+
+    total_horas = 0
+
+    for dia in range(1, dias_trabajados + 1):
+
+        horas = float(input(&quot;Introduce las horas trabajadas el día &quot; + str(dia) + &quot;: &quot;))
+
+        total_horas = total_horas + horas
+
+    sueldo = total_horas * precio_hora
+
+    print(&quot;El sueldo del trabajador&quot;, trabajador, &quot;es:&quot;, sueldo, &quot;euros&quot;)
+
+    total_empresa = total_empresa + sueldo
+
+print(&quot;El total pagado por la empresa es:&quot;, total_empresa, &quot;euros&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Si un empleado trabaja 3 días con 8, 6 y 8 horas, suma 22 horas. A 10 euros por hora, su sueldo es 220 euros.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-18" data-search="crear un cronómetro haz un programa que muestre un cronómetro, indicando las horas, los minutos y los segundos. for contador time">
+  <div class="card-top">
+    <div class="exercise-number">18</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 18</div><h2>Crear un cronómetro</h2><div class="tags"><span class="tag">for</span><span class="tag">contador</span><span class="tag">time</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Haz un programa que muestre un cronómetro, indicando las horas, los minutos y los segundos.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se utiliza el módulo <code>time</code> y su instrucción <code>time.sleep(1)</code> para esperar un segundo entre actualizaciones. Las variables horas, minutos y segundos comienzan en cero. Cada segundo aumenta el contador; al llegar a 60, los segundos vuelven a cero y aumenta un minuto. Al llegar los minutos a 60, vuelven a cero y aumenta una hora. Como el enunciado no indica cuándo detenerlo, esta versión pide una duración en segundos para que el programa finalice.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-18">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-18-code"># Ejercicio 18: Crear un cronómetro
+
+import time
+
+duracion = int(input(&quot;¿Durante cuántos segundos quieres que funcione el cronómetro? &quot;))
+
+while duracion &lt; 0:
+    print(&quot;La duración no puede ser negativa.&quot;)
+    duracion = int(input(&quot;Introduce los segundos: &quot;))
+
+horas = 0
+minutos = 0
+segundos = 0
+
+for i in range(duracion + 1):
+
+    print(f&quot;{horas:02d}:{minutos:02d}:{segundos:02d}&quot;)
+
+    if i &lt; duracion:
+
+        time.sleep(1)
+
+        segundos = segundos + 1
+
+        if segundos == 60:
+
+            segundos = 0
+            minutos = minutos + 1
+
+        if minutos == 60:
+
+            minutos = 0
+            horas = horas + 1</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Con una duración de 65 segundos, el cronómetro empieza en 00:00:00 y termina mostrando 00:01:05.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-19" data-search="crear un menú repetitivo realiza un ejemplo de menú donde podamos escoger las distintas opciones hasta que seleccionemos la opción «salir». while break if">
+  <div class="card-top">
+    <div class="exercise-number">19</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 19</div><h2>Crear un menú repetitivo</h2><div class="tags"><span class="tag">while</span><span class="tag">break</span><span class="tag">if</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Realiza un ejemplo de menú donde podamos escoger las distintas opciones hasta que seleccionemos la opción «Salir».</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se utiliza <code>while True</code> para mostrar el menú una y otra vez. La opción se lee como texto y se comprueba con <code>if</code> y <code>elif</code>. Las opciones 1 y 2 realizan una acción y el menú vuelve a aparecer. Cuando se elige la opción 3, <code>break</code> termina el bucle. Cualquier otra opción muestra un mensaje de error.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-19">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-19-code"># Ejercicio 19: Crear un menú repetitivo
+
+while True:
+
+    print(&quot;------ MENÚ PRINCIPAL ------&quot;)
+    print(&quot;1. Saludar&quot;)
+    print(&quot;2. Mostrar un mensaje&quot;)
+    print(&quot;3. Salir&quot;)
+
+    opcion = input(&quot;Selecciona una opción: &quot;)
+
+    if opcion == &quot;1&quot;:
+
+        print(&quot;¡Hola! Bienvenido al programa.&quot;)
+
+    elif opcion == &quot;2&quot;:
+
+        print(&quot;Este es un ejemplo de menú en Python.&quot;)
+
+    elif opcion == &quot;3&quot;:
+
+        print(&quot;Has seleccionado salir.&quot;)
+        break
+
+    else:
+
+        print(&quot;Opción no válida. Inténtalo de nuevo.&quot;)
+
+print(&quot;Programa finalizado.&quot;)</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Las opciones 1 y 2 vuelven a mostrar el menú. La opción 3 termina el programa; una opción distinta muestra un aviso.</p></div></section>
+</article>
+
+      <article class="exercise-card" id="ejercicio-20" data-search="mostrar los n primeros números primos muestra en pantalla los n primeros números primos. se pide por teclado la cantidad de números primos que queremos mostrar. while bucles anidados bandera contador">
+  <div class="card-top">
+    <div class="exercise-number">20</div>
+    <div class="card-heading"><div class="eyebrow">EJERCICIO 20</div><h2>Mostrar los N primeros números primos</h2><div class="tags"><span class="tag">while</span><span class="tag">bucles anidados</span><span class="tag">bandera</span><span class="tag">contador</span></div></div>
+    <a class="back-top" href="#inicio" title="Volver arriba" aria-label="Volver arriba">↑</a>
+  </div>
+  <div class="content-grid">
+    <section class="content-block prompt-block"><h3><span class="block-icon">01</span> Enunciado</h3><p>Muestra en pantalla los N primeros números primos. Se pide por teclado la cantidad de números primos que queremos mostrar.</p></section>
+    <section class="content-block explanation-block"><h3><span class="block-icon">02</span> Cómo se resuelve</h3><p>Se pide cuántos números primos se desean mostrar. El bucle exterior <code>while</code> continúa hasta que el contador <code>encontrados</code> alcanza esa cantidad. Se comprueba cada número empezando por 2. Para cada número, la bandera <code>es_primo</code> se reinicia a <code>True</code> y el divisor a 2. El bucle interior busca divisores hasta que su cuadrado supera al número. Si no encuentra ninguno, se muestra el número y aumenta el contador de primos encontrados.</p></section>
+  </div>
+  <section class="code-section">
+    <div class="code-header"><div><span class="code-dot"></span><span class="code-language">Python</span><span class="code-caption">Solución lista para PyCharm</span></div><button class="copy-button" type="button" data-copy="ejercicio-20">⧉ <span>Copiar código</span></button></div>
+    <pre><code id="ejercicio-20-code"># Ejercicio 20: Mostrar los N primeros números primos
+
+cantidad = int(input(&quot;¿Cuántos números primos quieres mostrar? &quot;))
+
+while cantidad &lt; 0:
+    print(&quot;La cantidad no puede ser negativa.&quot;)
+    cantidad = int(input(&quot;¿Cuántos números primos quieres mostrar? &quot;))
+
+numero = 2
+encontrados = 0
+
+while encontrados &lt; cantidad:
+
+    es_primo = True
+    divisor = 2
+
+    while divisor * divisor &lt;= numero and es_primo == True:
+
+        if numero % divisor == 0:
+
+            es_primo = False
+
+        else:
+
+            divisor = divisor + 1
+
+    if es_primo == True:
+
+        print(numero, end=&quot; &quot;)
+
+        encontrados = encontrados + 1
+
+    numero = numero + 1
+
+print()</code></pre>
+  </section>
+  <section class="test-block"><span class="test-icon">✓</span><div><strong>Comprobación</strong><p>Si se pide mostrar 10 números primos, la salida es: 2 3 5 7 11 13 17 19 23 29. Si se pide 0, no se ejecuta el bucle.</p></div></section>
+</article>
+    </main>
+    <div class="empty-state" id="emptyState">No se han encontrado ejercicios que coincidan con la búsqueda.</div>
+
+    <footer class="footer">
+      <p><strong>Ejercicios de Estructura Repetitiva</strong> · Pablo Tíscar Navarrete · Programación - 2º BACH</p>
+      <p>Documento autocontenido. Puedes guardarlo, abrirlo sin conexión o imprimirlo desde el navegador.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('themeToggle');
+      const searchInput = document.getElementById('searchInput');
+      const cards = Array.from(document.querySelectorAll('.exercise-card'));
+      const emptyState = document.getElementById('emptyState');
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const dark = theme === 'dark';
+        themeButton.setAttribute('aria-pressed', String(dark));
+        themeButton.innerHTML = dark ? '☀ <span>Modo claro</span>' : '☾ <span>Modo oscuro</span>';
+        try { localStorage.setItem('tema-ejercicios-python', theme); } catch (e) {}
+      }
+
+      let initialTheme = 'light';
+      try { initialTheme = localStorage.getItem('tema-ejercicios-python') || 'light'; } catch (e) {}
+      setTheme(initialTheme === 'dark' ? 'dark' : 'light');
+
+      themeButton.addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      searchInput.addEventListener('input', function () {
+        const query = searchInput.value.trim().toLocaleLowerCase('es');
+        let visible = 0;
+        cards.forEach(function (card) {
+          const match = card.dataset.search.includes(query);
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        emptyState.style.display = visible === 0 ? 'block' : 'none';
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+          const code = document.getElementById(button.dataset.copy + '-code').innerText;
+          const label = button.querySelector('span');
+          try {
+            await navigator.clipboard.writeText(code);
+            if (label) label.textContent = '¡Copiado!';
+            else button.textContent = '✓ Copiado';
+          } catch (e) {
+            const area = document.createElement('textarea');
+            area.value = code;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+            if (label) label.textContent = '¡Copiado!';
+          }
+          setTimeout(function () {
+            if (label) label.textContent = 'Copiar código';
+            else button.textContent = '⧉ Copiar código';
+          }, 1600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
